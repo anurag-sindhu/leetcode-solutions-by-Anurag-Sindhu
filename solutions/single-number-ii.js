@@ -29,7 +29,7 @@ var singleNumber1 = function (nums) {
     }
 };
 
-var singleNumber3 = function (nums) {
+var singleNumber23 = function (nums) {
     for (let index = 0; index < nums.length; index++) {
         nums[index] = parseInt(nums[index]).toString(2).split('').reverse().join('');
     }
@@ -51,7 +51,7 @@ var singleNumber3 = function (nums) {
     }
     return finalSum;
 };
-console.log(12 << 1);
+
 var singleNumber = function (nums) {
     let ones = 0;
     let twos = 0;
@@ -63,8 +63,10 @@ var singleNumber = function (nums) {
 
     return ones;
 };
+
+console.log(singleNumber([1, 1, 1, 2]));
+console.log(singleNumber([1, 1, 1, 2, 2, 2, 3, 4, 4, 4]));
 console.log(singleNumber([2, 2, 2, 3]));
 console.log(singleNumber([30000, 500, 100, 30000, 100, 30000, 100]));
 console.log(singleNumber([0, 1, 0, 1, 0, 1, 99]));
 console.log(singleNumber([1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5]));
-console.log(singleNumber([1, 1, 1, 2, 2, 2, 3, 4, 4, 4]));

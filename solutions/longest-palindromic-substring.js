@@ -95,6 +95,7 @@ var longestPalindrome = function (s) {
     return s.substring(start, start + maxLength);
 };
 
+console.log(longestPalindrome('babad') === 'bab');
 console.log(longestPalindrome('bbbab') === 'bbb');
 console.log(
     longestPalindrome(

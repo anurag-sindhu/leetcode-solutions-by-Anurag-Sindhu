@@ -26,7 +26,7 @@ class addSinglyLinkedList {
     }
 }
 
-var mergeKLists = function (lists) {
+var mergeKLists1 = function (lists) {
     const list = new addSinglyLinkedList();
     while (true) {
         const tempObj = {};
@@ -48,6 +48,15 @@ var mergeKLists = function (lists) {
         lists[listIndex] = lists[listIndex].next;
         list.add(lowest);
     }
+};
+
+var mergeKLists = function (lists) {
+    const listReference = {};
+    for (let index = 0; index < lists.length; index++) {
+        const listsElement = lists[index];
+        listReference[index] = listsElement;
+    }
+    return;
 };
 
 let res = null;

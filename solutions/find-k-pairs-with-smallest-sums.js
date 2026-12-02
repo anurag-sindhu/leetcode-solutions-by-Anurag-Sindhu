@@ -98,6 +98,6 @@ function kSmallestPairs(nums1, nums2, k) {
 }
 
 console.log(kSmallestPairs((nums1 = [1, 7, 11]), (nums2 = [2, 4, 6]), (k = 9)));
-console.log(kSmallestPairs((nums1 = [1, 7, 11]), (nums2 = [2, 4, 6]), (k = 3)));
 console.log(kSmallestPairs((nums1 = [1, 1, 2]), (nums2 = [1, 2, 3]), (k = 2)));
+console.log(kSmallestPairs((nums1 = [1, 7, 11]), (nums2 = [2, 4, 6]), (k = 3)));
 console.log(kSmallestPairs((nums1 = [1, 2]), (nums2 = [3]), (k = 3)));

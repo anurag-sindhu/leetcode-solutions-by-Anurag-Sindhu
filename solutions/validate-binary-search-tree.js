@@ -68,14 +68,21 @@ let resp = null;
 let binaryTree;
 
 binaryTree = new BinaryTree();
-for (const iterator of [0, null, -1]) {
+for (const iterator of [5, 1, 4, null, null, 3, 6]) {
     binaryTree.add(iterator);
 }
 resp = isValidBST(binaryTree.tree);
 console.log(resp);
 
 binaryTree = new BinaryTree();
-for (const iterator of [5, 1, 4, null, null, 3, 6]) {
+for (const iterator of [120, 70, 140, 50, 100, 130, 160, 20, 55, 75, 110, 119, 135, 150, 200]) {
+    binaryTree.add(iterator);
+}
+resp = isValidBST(binaryTree.tree);
+console.log(resp == false);
+
+binaryTree = new BinaryTree();
+for (const iterator of [0, null, -1]) {
     binaryTree.add(iterator);
 }
 resp = isValidBST(binaryTree.tree);
@@ -87,13 +94,6 @@ for (const iterator of [2, 1, 3]) {
 }
 resp = isValidBST(binaryTree.tree);
 console.log(resp == true);
-
-binaryTree = new BinaryTree();
-for (const iterator of [120, 70, 140, 50, 100, 130, 160, 20, 55, 75, 110, 119, 135, 150, 200]) {
-    binaryTree.add(iterator);
-}
-resp = isValidBST(binaryTree.tree);
-console.log(resp == false);
 
 binaryTree = new BinaryTree();
 for (const iterator of [5, 6, 4]) {

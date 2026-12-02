@@ -5,6 +5,13 @@ minSubArray
 totalSum
  */
 
+/**
+https://leetcode.com/problems/maximum-sum-circular-subarray/solutions/3066636/weird-kadane-explanation-with-images-by-y4b1m/?envType=study-plan-v2&envId=top-interview-150
+maxSubArray
+minSubArray
+totalSum
+ */
+
 var maxSubArray = function (nums) {
     let currentSum = 0;
     let finalSum = -Infinity;
@@ -48,13 +55,22 @@ var maxSubarraySumCircular = function (nums) {
         totalSum += nums[i];
     }
 
+    const negatives = nums.filter((num) => num < 0);
+
+    if (negatives.length == nums.length) {
+        return Math.min(...negatives);
+    }
+
     const circularSum = totalSum - minSumArray;
     if (circularSum === 0) {
         return maxSumArray;
     }
+
     return Math.max(maxSumArray, circularSum);
 };
 
+console.log(maxSubarraySumCircular((nums = [1, -2, 3, -2])) === -2);
+console.log(maxSubarraySumCircular((nums = [3, 9, -21, 4, -25, 7, 8])) === -2);
 console.log(maxSubarraySumCircular((nums = [-3, -2, -3])) === -2);
 console.log(maxSubarraySumCircular((nums = [1, -2, 1, 3, -2])) === 4);
 console.log(maxSubarraySumCircular((nums = [1, -2, 3, -2])) === 4);
