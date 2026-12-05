@@ -5,51 +5,31 @@ class Node {
         this.right = null;
     }
 }
-
-class BinarySearchTree {
-    constructor() {
-        this.tree = null;
-    }
-    addNode(data, tree) {
-        if (tree.val > data) {
-            if (!tree.left) {
-                tree.left = new Node(data);
-            } else {
-                this.addNode(data, tree.left);
-            }
-        } else {
-            if (!tree.right) {
-                tree.right = new Node(data);
-            } else {
-                this.addNode(data, tree.right);
-            }
-        }
-    }
-    add(data) {
-        const node = new Node(data);
-        if (!this.tree) {
-            this.tree = node;
-        } else {
-            this.addNode(data, this.tree);
-        }
-    }
-}
-
-var middle = function (nums) {
-    const half = Math.floor(nums.length / 2);
-    return { leftArray: nums.slice(0, half), root: nums[half], rightArray: nums.slice(half + 1) };
-};
+/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {number[]} nums
+ * @return {TreeNode}
+ */
 var sortedArrayToBST = function (nums) {
-    const { leftArray, root, rightArray } = middle(nums);
-    const tree = new BinarySearchTree();
-    tree.add(root);
-    for (let index = leftArray.length - 1; index >= 0; index--) {
-        tree.add(leftArray[index]);
+    if (!nums.length) {
+        return null;
     }
-    for (let index = 0; index < rightArray.length; index++) {
-        tree.add(rightArray[index]);
+    const midIndex = Math.floor(nums.length / 2);
+    const midElement = nums[midIndex];
+    const tree = { val: midElement, left: null, right: null };
+    if (nums.length == 1) {
+        return tree;
     }
-    return tree.tree;
+    tree.right = sortedArrayToBST(nums.slice(midIndex + 1));
+    tree.left = sortedArrayToBST(nums.slice(0, midIndex));
+    return tree;
 };
 
 let resp = null;

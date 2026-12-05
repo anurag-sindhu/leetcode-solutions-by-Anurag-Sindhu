@@ -1,127 +1,45 @@
-function frequencyDifferenceEqual(obj1, obj2) {
-    let diff = 0;
-    for (let index = 0; index < obj1.length; index++) {
-        if (obj1[index] !== obj2[index]) {
-            diff += 1;
-        }
-    }
-    return diff;
-}
+var minMutation = function (beginWord, endWord, wordList) {
+    const set = new Set(wordList);
 
-var minMutation1 = function (start, end, bank) {
-    if (bank.length === 1) {
-        return 1;
-    }
+    const queue = [];
+    queue.push(beginWord);
 
-    let mutation = Infinity;
-    function explore(from, hasExplored = {}, avoidBankIndex = null, totalMutations = 0) {
-        hasExplored[from] = true;
-        if (from === end) {
-            if (mutation > totalMutations) {
-                mutation = totalMutations;
+    const visited = new Set();
+    visited.add(beginWord);
+
+    let changes = 0;
+
+    while (queue.length > 0) {
+        const size = queue.length;
+
+        for (let i = 0; i < size; i++) {
+            const word = queue.shift();
+            if (word === endWord) {
+                return changes;
             }
-            return;
-        }
-        for (let index = 0; index < bank.length; index++) {
-            if (avoidBankIndex !== index) {
-                if (
-                    frequencyDifferenceEqual(from, bank[index]) === 1 &&
-                    !hasExplored[bank[index]]
-                ) {
-                    console.log(bank[index]);
-                    explore(bank[index], hasExplored, index, totalMutations + 1);
-                    console.log(hasExplored);
-                    hasExplored[bank[index]] = false;
+
+            for (let j = 0; j < word.length; j++) {
+                for (let k = 65; k <= 90; k++) {
+                    const arr = word.split('');
+                    arr[j] = String.fromCharCode(k);
+                    const str = arr.join('');
+
+                    if (set.has(str) && !visited.has(str)) {
+                        queue.push(str);
+                        visited.add(str);
+                    }
                 }
             }
         }
+        changes++;
     }
-    explore(start);
-    if (mutation === Infinity) {
-        return -1;
-    }
-    return mutation;
+
+    return -1;
 };
 
-function isSingleCharacterChange(from, to) {
-    if (from.length !== to.length) return false;
+console.log(minMutation((start = 'AACCGGTT'), (end = 'AACCGGTA'), (bank = [])) === -1);
 
-    let diff = 0;
-    for (let i = 0; i < from.length; i++) {
-        if (from[i] !== to[i]) diff++;
-        if (diff > 1) return false;
-    }
-    return diff === 1;
-}
-
-var minMutation11 = function (start, end, bank) {
-    const bankMap = {};
-    for (const gene of bank) {
-        bankMap[gene] = true;
-    }
-
-    // end must exist in bank
-    if (!bankMap[end]) return -1;
-
-    let minSteps = Infinity;
-
-    function dfs(current, visited, steps) {
-        if (current === end) {
-            minSteps = Math.min(minSteps, steps);
-            return;
-        }
-
-        for (const gene of bank) {
-            if (!visited[gene] && isSingleCharacterChange(current, gene)) {
-                visited[gene] = true;
-                dfs(gene, visited, steps + 1);
-                delete visited[gene]; // backtrack
-            }
-        }
-    }
-
-    const visited = {};
-    visited[start] = true;
-
-    dfs(start, visited, 0);
-
-    return minSteps === Infinity ? -1 : minSteps;
-};
-var minMutation = function (start, end, bank) {
-    const bankMap = {};
-    for (const gene of bank) {
-        bankMap[gene] = true;
-    }
-
-    // end must exist in bank
-    if (!bankMap[end]) {
-        return -1;
-    }
-
-    let minSteps = Infinity;
-
-    function dfs(current, visited, steps) {
-        if (current === end) {
-            minSteps = Math.min(minSteps, steps);
-            return;
-        }
-
-        for (const gene of bank) {
-            if (!visited[gene] && isSingleCharacterChange(current, gene)) {
-                visited[gene] = true;
-                dfs(gene, visited, steps + 1);
-                delete visited[gene]; // backtrack
-            }
-        }
-    }
-
-    const visited = {};
-    visited[start] = true;
-
-    dfs(start, visited, 0);
-
-    return minSteps === Infinity ? -1 : minSteps;
-};
+console.log(minMutation((start = 'AACCGGTT'), (end = 'AACCGGTA'), (bank = ['AACCGGTA'])) === 1);
 
 /**
  * AAAACCCC -> [] -> 'AAAACCCA''AAACCCCC -> AAACCCCA 
@@ -141,7 +59,6 @@ console.log(
         'AACCCCCC',
     ]) === 4,
 );
-console.log(minMutation((start = 'AACCGGTT'), (end = 'AACCGGTA'), (bank = ['AACCGGTA'])) === 1);
 
 console.log(
     minMutation(

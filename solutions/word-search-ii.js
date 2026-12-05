@@ -76,6 +76,19 @@ var findWords = function (board, words) {
 };
 
 let resp;
+
+resp = findWords(
+    (board = [
+        ['o', 'a', 'a', 'n'],
+        ['e', 't', 'a', 'e'],
+        ['i', 'h', 'k', 'r'],
+        ['i', 'f', 'l', 'v'],
+    ]),
+    (words = ['oath', 'pea', 'eat', 'rain']),
+);
+
+console.log(resp); // ["eat","oath"]
+
 resp = findWords(
     (board = [
         ['m', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l'],
@@ -793,17 +806,6 @@ resp = findWords(
 );
 console.log(resp); // ["eat","oath"]
 resp = findWords((board = [['a']]), (words = ['a']));
-
-console.log(resp); // ["eat","oath"]
-resp = findWords(
-    (board = [
-        ['o', 'a', 'a', 'n'],
-        ['e', 't', 'a', 'e'],
-        ['i', 'h', 'k', 'r'],
-        ['i', 'f', 'l', 'v'],
-    ]),
-    (words = ['oath', 'pea', 'eat', 'rain']),
-);
 
 console.log(resp); // ["eat","oath"]
 

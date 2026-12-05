@@ -13,6 +13,10 @@ class MinPriorityQueue {
         this.heap[to] = store;
     }
 
+    isEmpty() {
+        return this.heap.length === 0;
+    }
+
     getChildIndexes(index) {
         return {
             left: index * 2 + 1,

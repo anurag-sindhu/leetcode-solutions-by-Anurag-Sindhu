@@ -1,14 +1,3 @@
-function isSingleCharacterChange(from, to) {
-    if (from.length !== to.length) return false;
-
-    let diff = 0;
-    for (let i = 0; i < from.length; i++) {
-        if (from[i] !== to[i]) diff++;
-        if (diff > 1) return false;
-    }
-    return diff === 1;
-}
-
 var ladderLength = function (beginWord, endWord, wordList) {
     const set = new Set(wordList);
     if (!set.has(endWord)) return 0;
@@ -48,6 +37,7 @@ var ladderLength = function (beginWord, endWord, wordList) {
 
     return 0;
 };
+
 console.log(ladderLength('hit', 'cog', ['hot', 'dot', 'dog', 'lot', 'log', 'cog']));
 console.log(
     ladderLength(

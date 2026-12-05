@@ -1,11 +1,4 @@
 const singlyLinkedList = require('../javascript/singlyLinkedList');
-class ListNode {
-    constructor(val, next = null) {
-        this.val = val;
-        this.next = next;
-    }
-}
-
 var sortList = function (head) {
     if (!head || !head.next) {
         return head;
@@ -28,7 +21,7 @@ var sortList = function (head) {
 };
 
 function merge(l1, l2) {
-    const dummy = new ListNode(0);
+    const dummy = { val: 0, next: null };
     let current = dummy;
 
     while (l1 && l2) {
@@ -48,6 +41,9 @@ function merge(l1, l2) {
 let res;
 
 res = sortList(singlyLinkedList([4, 3, 2, 1, 6, 7, 8]).head);
+console.log(res);
+
+res = sortList(singlyLinkedList([4, 2, 1, 3]).head);
 console.log(res);
 
 res = sortList(singlyLinkedList([4, 2, 1, 3, 5, 6, 7, 8, 9]).head);

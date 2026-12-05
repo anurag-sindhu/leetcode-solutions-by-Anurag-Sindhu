@@ -89,7 +89,7 @@ var canFinish11 = function (numCourses, prerequisites) {
     return true;
 };
 
-var canFinish = function (numCourses, prerequisites) {
+var canFinish111 = function (numCourses, prerequisites) {
     const courseMustBeCompleted = {};
 
     for (const [mainCourse, prerequisiteCourse] of prerequisites) {
@@ -134,6 +134,53 @@ var canFinish = function (numCourses, prerequisites) {
     }
     return true;
 };
+
+var canFinish = function (numCourses, prerequisites) {
+    const courseMustBeCompleted = {};
+
+    for (const [mainCourse, prerequisiteCourse] of prerequisites) {
+        if (!courseMustBeCompleted[mainCourse]) {
+            courseMustBeCompleted[mainCourse] = [];
+        }
+        courseMustBeCompleted[mainCourse].push(prerequisiteCourse);
+    }
+
+    const courseCompleted = {};
+    const courseInProgress = {};
+
+    for (let index = 0; index < numCourses; index++) {
+        function iterate(courseInProcess) {
+            if (!courseMustBeCompleted[courseInProcess]) {
+                courseCompleted[courseInProcess] = true;
+                return true;
+            }
+            if (courseCompleted[courseInProcess]) {
+                return true;
+            }
+            if (courseInProgress[courseInProcess]) {
+                return false;
+            }
+            courseInProgress[courseInProcess] = true;
+            for (const iterator of courseMustBeCompleted[courseInProcess]) {
+                const resp = iterate(iterator);
+                if (resp == false) {
+                    return false;
+                }
+            }
+            courseCompleted[courseInProcess] = true;
+            return true;
+        }
+        iterate(index);
+        console.log('');
+    }
+    for (let index = 0; index < numCourses; index++) {
+        if (!courseCompleted[index]) {
+            return false;
+        }
+    }
+    return true;
+};
+
 console.log(
     canFinish(
         100,

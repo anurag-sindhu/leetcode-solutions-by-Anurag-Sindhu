@@ -1,6 +1,5 @@
-var calcEquation = function (equations, values, queries) {
+var calcEquation1 = function (equations, values, queries) {
     const out = [];
-    const store = {};
     const config = {};
     for (let index = 0; index < equations.length; index++) {
         const [a, b] = equations[index];
@@ -15,20 +14,16 @@ var calcEquation = function (equations, values, queries) {
     }
     for (const [a, b] of queries) {
         const inProgress = {};
-        function evaluate(fromA, initA, out = 1) {
+        function evaluate(fromA, out = 1) {
             inProgress[fromA] = -1;
             let minValue = Infinity;
             for (const key in config[fromA]) {
                 if (inProgress[key] !== -1) {
                     const temp = out * config[fromA][key];
-                    if (!store[initA]) {
-                        store[initA] = {};
-                    }
-                    store[initA][key] = temp;
                     if (key === b) {
                         return temp;
                     }
-                    minValue = Math.min(minValue, evaluate(key, initA, temp));
+                    minValue = Math.min(minValue, evaluate(key, temp));
                 }
             }
             inProgress[fromA] = 1;
@@ -52,6 +47,94 @@ var calcEquation = function (equations, values, queries) {
     return out;
 };
 
+var calcEquation = function (equations, values, queries) {
+    const out = [];
+    const config = {};
+    for (let index = 0; index < equations.length; index++) {
+        const [a, b] = equations[index];
+        if (config[a] == undefined) {
+            config[a] = {};
+        }
+        config[a][b] = values[index];
+        if (config[b] == undefined) {
+            config[b] = {};
+        }
+        config[b][a] = 1 / values[index];
+    }
+
+    for (const [a, b] of queries) {
+        if (a == b) {
+            if (config[a] == undefined) {
+                out.push(-1);
+            } else {
+                out.push(1.0);
+            }
+        } else {
+            const path = {};
+            function iterate(from, path, out = 1) {
+                let minValue = Infinity;
+                path[from] = true;
+
+                for (const key in config[from]) {
+                    if (path[key]) {
+                        continue;
+                    }
+                    const temp = out * config[from][key];
+                    if (key === b) {
+                        return temp;
+                    }
+                    minValue = Math.min(iterate(key, path, temp), minValue);
+                }
+                path[from] = false;
+                return minValue;
+            }
+            const reee = iterate(a, path);
+            out.push(Infinity === reee ? -1 : reee);
+        }
+    }
+    return out;
+};
+
+//[360.00000,0.00833,20.00000,1.00000,-1.00000,-1.00000]
+console.log(
+    calcEquation(
+        (equations = [
+            ['x1', 'x2'],
+            ['x2', 'x3'],
+            ['x3', 'x4'],
+            ['x4', 'x5'],
+        ]),
+        (values = [3.0, 4.0, 5.0, 6.0]),
+        (queries = [
+            ['x1', 'x5'],
+            ['x5', 'x2'],
+            ['x2', 'x4'],
+            ['x2', 'x2'],
+            ['x2', 'x9'],
+            ['x9', 'x9'],
+        ]),
+    ),
+);
+
+//[6.00000,0.50000,-1.00000,1.00000,-1.00000]
+console.log(
+    calcEquation(
+        (equations = [
+            ['a', 'b'],
+            ['b', 'c'],
+        ]),
+        (values = [2.0, 3.0]),
+        (queries = [
+            ['a', 'c'],
+            ['b', 'a'],
+            ['a', 'e'],
+            ['a', 'a'],
+            ['x', 'x'],
+        ]),
+    ),
+);
+
+//[1.00000,6.00000,0.50000,-1.00000,-1.00000]
 console.log(
     calcEquation(
         (equations = [
