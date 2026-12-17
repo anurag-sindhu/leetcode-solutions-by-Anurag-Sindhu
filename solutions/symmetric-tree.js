@@ -25,7 +25,12 @@ var isSymmetric = function (root) {
 
 let binaryTree;
 
-
+binaryTree = new BinaryTree();
+for (const iterator of [1, 2, 2, 3, 4, 4, 3, 2, 2, 3, 4, 4, 3, 1, 1]) {
+    binaryTree.add(iterator);
+}
+first = isSymmetric(binaryTree.tree);
+console.log({ first });
 
 binaryTree = new BinaryTree();
 for (const iterator of [1, 2, 2, 3, 4, 4, 3, 5, 8, 7, 6, 6, 7, 8, 5]) {

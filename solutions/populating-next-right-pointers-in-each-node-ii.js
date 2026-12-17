@@ -63,6 +63,7 @@ var connect = function (root) {
 
     return root;
 };
+
 let binaryTree;
 
 binaryTree = new BinaryTree();

@@ -119,20 +119,44 @@ const binarySearchMinIndexGreaterThanSearch = (arr, search) => {
     return ans;
 };
 
-const binarySearchMinIndexLessThanSearch = (arr, search) => {
-    let left = 0,
-        right = arr.length - 1,
-        ans = null;
+const binarySearchMinIndexLessThanSearch = (arr, target) => {
+    let left = 0;
+    let right = arr.length - 1;
+    let ans = -1;
+
     while (left <= right) {
         let mid = Math.floor((left + right) / 2);
-        if (arr[mid] <= search) {
+
+        if (arr[mid] <= target) {
             ans = mid;
             left = mid + 1;
         } else {
             right = mid - 1;
         }
     }
+
     return ans;
 };
+
+function isElementAvailable(arr, low, high) {
+    let left = 0;
+    let right = arr.length - 1;
+
+    while (left <= right) {
+        let mid = Math.floor((left + right) / 2);
+
+        if (arr[mid] >= low && arr[mid] <= high) {
+            return true;
+        }
+
+        if (arr[mid] < low) {
+            left = mid + 1;
+        } else {
+            right = mid - 1;
+        }
+    }
+
+    return false;
+}
 
 console.log(binarySearch({ arr: [1, 2, 3, 4, 5, 6, 7], search: 6 }));

@@ -32,7 +32,7 @@ var levelOrder1 = function (root, output = []) {
     return output;
 };
 
-var levelOrder = function (root) {
+var levelOrder11 = function (root) {
     const output = [];
     let q = [root];
     while (q[0]) {
@@ -55,11 +55,40 @@ var levelOrder = function (root) {
     return output;
 };
 
+var levelOrder = function (root) {
+    let node = [root];
+    const output = [];
+    while (node.length) {
+        let tempArray = [];
+        let tempNode = [];
+        while (node.length) {
+            const element = node.shift();
+            if (element) {
+                element && element.left && tempNode.push(element.left);
+                element && element.right && tempNode.push(element.right);
+                element.val != null && tempArray.push(element.val);
+            }
+        }
+        node = [...tempNode];
+        tempArray.length && output.push(tempArray);
+    }
+    return output;
+};
+
 let binaryTree;
 let res;
 
 binaryTree = new BinaryTree();
+for (const iterator of [1, 2, 3, 4, null, null, 5]) {
+    //[[1],[2,3],[4,5]]
+    binaryTree.add(iterator);
+}
+res = levelOrder(binaryTree.tree);
+console.log(res);
+
+binaryTree = new BinaryTree();
 for (const iterator of [3, 9, 20, null, null, 15, 7]) {
+    //[[3],[9,20],[15,7]]
     binaryTree.add(iterator);
 }
 res = levelOrder(binaryTree.tree);

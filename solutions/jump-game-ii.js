@@ -15,11 +15,9 @@ var jump = function (nums) {
     return jump;
 };
 
-
-
+console.log(jump([2, 3, 0, 1, 4]));
 console.log(4 == jump([2, 9, 3, 1, 4, 2, 1, 3, 1, 4]));
 console.log(4 == jump([2, 1, 3, 1, 4, 2, 1, 3, 1, 4]));
 console.log(jump([2, 3, 1, 1, 4]));
 console.log(jump([0]));
 console.log(jump([2, 2, 2, 0, 4]));
-console.log(jump([2, 3, 0, 1, 4]));

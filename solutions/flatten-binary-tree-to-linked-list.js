@@ -25,7 +25,7 @@ var flatten1 = function (root) {
     }
 };
 
-var flatten = function (root) {
+var flatten1 = function (root) {
     function flattenHelperLeftSide(leftRoot) {
         if (!leftRoot) {
             return;
@@ -81,18 +81,48 @@ var flatten = function (root) {
     return;
 };
 
+var flatten = function (root) {
+    let main = root;
+    const store = [];
+    if (root) {
+        store.push(root.left);
+        store.push(root.right);
+    }
+    while (store.length) {
+        const element = store.shift();
+        if (!element) {
+            continue;
+        }
+        root.left = null;
+        root.right = element;
+        if (element.right) {
+            store.unshift(element.right);
+        }
+        if (element.left) {
+            store.unshift(element.left);
+        }
+        if (root.right) {
+            root.right.left = null;
+            root.right.right = null;
+        }
+        root = root.right;
+        console.log('');
+    }
+    return main;
+};
+
 let binaryTree;
 let res;
 
 binaryTree = new BinaryTree();
-for (const iterator of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]) {
+for (const iterator of [1, 2, 5, 3, 4, 6, 7]) {
     binaryTree.add(iterator);
 }
 res = flatten(binaryTree.tree);
 console.log(res);
 
 binaryTree = new BinaryTree();
-for (const iterator of [1, 2, 5, 3, 4, 6, 7]) {
+for (const iterator of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]) {
     binaryTree.add(iterator);
 }
 res = flatten(binaryTree.tree);

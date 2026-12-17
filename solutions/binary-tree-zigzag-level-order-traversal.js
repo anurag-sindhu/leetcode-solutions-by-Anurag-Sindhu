@@ -1,6 +1,6 @@
 const BinaryTree = require('../javascript/binary-tree.js');
 
-var zigzagLevelOrder = function (root, output = [], level = 0) {
+var zigzagLevelOrder1 = function (root, output = [], level = 0) {
     if (!root) {
         return [];
     }
@@ -20,11 +20,46 @@ var zigzagLevelOrder = function (root, output = [], level = 0) {
     return output;
 };
 
+var zigzagLevelOrder = function (root) {
+    const nodeToTraverseFromLeftToRight = [root];
+    const nodeToTraverseFromRightToLeft = [];
+    const output = [];
+    let level = 0;
+    while (nodeToTraverseFromLeftToRight.length || nodeToTraverseFromRightToLeft.length) {
+        if (level % 2) {
+            let tempArray = [];
+            while (nodeToTraverseFromRightToLeft.length) {
+                const element = nodeToTraverseFromRightToLeft.pop();
+                if (element) {
+                    element && element.right && nodeToTraverseFromLeftToRight.push(element.right);
+                    element && element.left && nodeToTraverseFromLeftToRight.push(element.left);
+                    element.val != null && tempArray.push(element.val);
+                }
+            }
+            tempArray.length && output.push(tempArray);
+        } else {
+            let tempArray = [];
+            while (nodeToTraverseFromLeftToRight.length) {
+                const element = nodeToTraverseFromLeftToRight.pop();
+                if (element) {
+                    element && element.left && nodeToTraverseFromRightToLeft.push(element.left);
+                    element && element.right && nodeToTraverseFromRightToLeft.push(element.right);
+                    element.val != null && tempArray.push(element.val);
+                }
+            }
+            tempArray.length && output.push(tempArray);
+        }
+        level += 1;
+    }
+    return output;
+};
+
 let res;
 let binaryTree;
 
 binaryTree = new BinaryTree();
-for (const iterator of [3, 9, 20, 11, 12, 15, 7]) {
+for (const iterator of [0, 2, 4, 1, null, 3, -1, 5, 1, null, 6, null, 8]) {
+    //[[0],[4,2],[1,3,-1],[8,6,1,5]]
     binaryTree.add(iterator);
 }
 res = zigzagLevelOrder(binaryTree.tree);
@@ -32,6 +67,22 @@ console.log(res);
 
 binaryTree = new BinaryTree();
 for (const iterator of [3, 9, 20, null, null, 15, 7]) {
+    //[[3],[20,9],[15,7]]
+    binaryTree.add(iterator);
+}
+res = zigzagLevelOrder(binaryTree.tree);
+console.log(res);
+
+binaryTree = new BinaryTree();
+for (const iterator of [1, 2, 3, 4, null, null, 5]) {
+    //[[1],[3,2],[4,5]]
+    binaryTree.add(iterator);
+}
+res = zigzagLevelOrder(binaryTree.tree);
+console.log(res);
+
+binaryTree = new BinaryTree();
+for (const iterator of [3, 9, 20, 11, 12, 15, 7]) {
     binaryTree.add(iterator);
 }
 res = zigzagLevelOrder(binaryTree.tree);

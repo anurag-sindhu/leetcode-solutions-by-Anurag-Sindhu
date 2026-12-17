@@ -51,7 +51,7 @@ function rightSideView11(root, output = [], level = 0) {
     return output;
 }
 
-function rightSideView(root) {
+function rightSideView11(root) {
     const output = [];
     let q = [root];
     while (q[0]) {
@@ -68,6 +68,25 @@ function rightSideView(root) {
                 q.push(curr.right);
             }
         }
+    }
+    return output;
+}
+function rightSideView(root) {
+    let node = [root];
+    const output = [];
+    while (node.length) {
+        let tempArray = [];
+        let tempNode = [];
+        while (node.length) {
+            const element = node.shift();
+            if (element) {
+                element && element.left && tempNode.push(element.left);
+                element && element.right && tempNode.push(element.right);
+                element.val != null && tempArray.push(element.val);
+            }
+        }
+        node = [...tempNode];
+        tempArray.length && output.push(tempArray.pop());
     }
     return output;
 }

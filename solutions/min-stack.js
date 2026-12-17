@@ -1,55 +1,118 @@
 var MinStack = function () {
-  this.arr = [];
-  this.min = [];
-  return this;
+    this.stack = [];
+    this.minStack = [];
+    this.minVar = Infinity;
+    //maintain another array which has smallest element till now
+    // because element will be psuhed from top and removed from top, in the sequance
+    //need an var which has last eligible smallest element
 };
 
 /**
- * @param {number} val
+ * @param {number} value
  * @return {void}
  */
-MinStack.prototype.push = function (val) {
-  if (this.min > val) {
-    this.min = val;
-  }
-  this.arr.push(val);
-  return this.arr;
+MinStack.prototype.push = function (value) {
+    this.stack.push(value);
+    if (this.minStack.length) {
+        this.minStack.push(
+            Math.min(
+                value,
+                (this.minStack.length && this.minStack[this.minStack.length - 1]) ?? Infinity,
+            ),
+        );
+    } else {
+        this.minStack.push(value);
+    }
+    return null;
 };
 
 /**
  * @return {void}
  */
 MinStack.prototype.pop = function () {
-  return this.arr.pop();
+    this.stack.pop();
+    this.minStack.pop();
+    return null;
 };
 
 /**
  * @return {number}
  */
 MinStack.prototype.top = function () {
-  return this.arr[this.arr.length - 1];
+    return this.stack[this.stack.length - 1];
 };
 
 /**
  * @return {number}
  */
 MinStack.prototype.getMin = function () {
-  let min = Math.pow(2, 31);
-  for (const iterator of this.arr) {
-    if (min > iterator) {
-      min = iterator;
-    }
-  }
-  return min;
+    return this.minStack[this.minStack.length - 1];
 };
 
-const obj = new MinStack();
-obj.push(-2);
-obj.push(0);
-obj.push(-3);
-obj.getMin(); // return -3
-obj.pop();
-obj.top(); // return 0
-obj.getMin(); // return -2
+let obj;
+let operations;
+let values;
 
-console.log(this.arr);
+operations = [
+    'MinStack',
+    'push',
+    'push',
+    'push',
+    'push',
+    'getMin',
+    'pop',
+    'getMin',
+    'pop',
+    'getMin',
+    'pop',
+    'getMin',
+];
+values = [[], [2], [0], [3], [0], [], [], [], [], [], [], []];
+
+obj = new MinStack(...values[0]);
+
+for (let index = 1; index < operations.length; index++) {
+    console.log(obj[operations[index]](...values[index]));
+    //[null,null,null,null,null,0,null,0,null,0,null,2]
+}
+
+operations = [
+    'MinStack',
+    'push',
+    'push',
+    'push',
+    'getMin',
+    'pop',
+    'getMin',
+    'pop',
+    'getMin',
+    'pop',
+    'push',
+    'push',
+    'push',
+    'getMin',
+    'pop',
+    'top',
+    'getMin',
+    'pop',
+    'getMin',
+    'pop',
+];
+values = [[], [0], [1], [0], [], [], [], [], [], [], [-2], [-1], [-2], [], [], [], [], [], [], []];
+
+obj = new MinStack(...values[0]);
+
+for (let index = 1; index < operations.length; index++) {
+    console.log(obj[operations[index]](...values[index]));
+    //[null,null,null,null,0,null,0,null,0,null,null,null,null,-2,null,-1,-2,null,-2,null]
+}
+
+operations = ['MinStack', 'push', 'push', 'push', 'getMin', 'pop', 'top', 'getMin'];
+values = [[], [-2], [0], [-3], [], [], [], []];
+
+obj = new MinStack(...values[0]);
+
+for (let index = 1; index < operations.length; index++) {
+    console.log(obj[operations[index]](...values[index]));
+    //[null,null,null,null,-3,null,0,-2]
+}

@@ -6,14 +6,15 @@ class TreeNode {
     }
 }
 
+
 /**
 Preorder gives the root first, so we process elements from preorder in order.
 Inorder helps us split the tree into left and right subtrees based on the root's position.
  */
 var buildTree = function (preorder, inorder) {
     let index = 0;
-    const map = new Map();
-    inorder.forEach((val, i) => map.set(val, i));
+    const inorderMap = new Map();
+    inorder.forEach((val, i) => inorderMap.set(val, i));
 
     function helper(start, end) {
         if (start > end) {
@@ -22,7 +23,7 @@ var buildTree = function (preorder, inorder) {
 
         const rootVal = preorder[index++];
         const node = new TreeNode(rootVal);
-        const mid = map.get(rootVal);
+        const mid = inorderMap.get(rootVal);
 
         node.left = helper(start, mid - 1);
         node.right = helper(mid + 1, end);
